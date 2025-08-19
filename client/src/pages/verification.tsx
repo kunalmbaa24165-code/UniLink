@@ -4,9 +4,12 @@ import { Input } from "@/components/ui/input";
 import { Mail } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
+import { type User } from "@shared/schema";
+import { type Screen } from "@/App";
+
 interface VerificationPageProps {
-  onNavigate: (screen: string) => void;
-  onUserLogin: (user: any) => void;
+  onNavigate: (screen: Screen) => void;
+  onUserLogin: (user: User) => void;
 }
 
 export default function VerificationPage({ onNavigate, onUserLogin }: VerificationPageProps) {

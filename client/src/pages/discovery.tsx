@@ -5,20 +5,11 @@ import { Shield, MapPin, Settings, X, Heart, Star } from "lucide-react";
 import SwipeCard from "@/components/swipe-card";
 import { useToast } from "@/hooks/use-toast";
 
-interface User {
-  id: string;
-  fullName: string;
-  age?: number;
-  institution: string;
-  program: string;
-  bio?: string;
-  location?: string;
-  profileImages: string[];
-  interests: string[];
-}
+import { type User } from "@shared/schema";
+import { type Screen } from "@/App";
 
 interface DiscoveryPageProps {
-  onNavigate: (screen: string) => void;
+  onNavigate: (screen: Screen) => void;
   onMatch: (user: User) => void;
 }
 
@@ -26,7 +17,7 @@ export default function DiscoveryPage({ onNavigate, onMatch }: DiscoveryPageProp
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
   const { toast } = useToast();
 
-  const { data: users = [], isLoading, refetch } = useQuery({
+  const { data: users = [], isLoading, refetch } = useQuery<User[]>({
     queryKey: ['/api/discovery'],
     refetchOnWindowFocus: false,
   });

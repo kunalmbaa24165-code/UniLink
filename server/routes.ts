@@ -4,6 +4,7 @@ import { storage } from "./storage";
 import { insertUserSchema, insertProfileSchema, insertMessageSchema } from "@shared/schema";
 import bcrypt from "bcrypt";
 import { z } from "zod";
+import "./types"; // Import session types
 
 const loginSchema = z.object({
   email: z.string().email(),
@@ -49,7 +50,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
     } catch (error) {
       console.error("Registration error:", error);
-      res.status(400).json({ message: "Registration failed", error: error.message });
+      res.status(400).json({ message: "Registration failed", error: error instanceof Error ? error.message : "Unknown error" });
     }
   });
 
@@ -78,7 +79,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ user: userWithoutSensitive });
     } catch (error) {
       console.error("Login error:", error);
-      res.status(400).json({ message: "Login failed", error: error.message });
+      res.status(400).json({ message: "Login failed", error: error instanceof Error ? error.message : "Unknown error" });
     }
   });
 
@@ -111,7 +112,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
     } catch (error) {
       console.error("Verification error:", error);
-      res.status(400).json({ message: "Verification failed", error: error.message });
+      res.status(400).json({ message: "Verification failed", error: error instanceof Error ? error.message : "Unknown error" });
     }
   });
 
@@ -188,7 +189,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ isMatch });
     } catch (error) {
       console.error("Swipe error:", error);
-      res.status(400).json({ message: "Swipe failed", error: error.message });
+      res.status(400).json({ message: "Swipe failed", error: error instanceof Error ? error.message : "Unknown error" });
     }
   });
 
@@ -253,7 +254,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(message);
     } catch (error) {
       console.error("Send message error:", error);
-      res.status(400).json({ message: "Failed to send message", error: error.message });
+      res.status(400).json({ message: "Failed to send message", error: error instanceof Error ? error.message : "Unknown error" });
     }
   });
 
@@ -275,7 +276,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(userWithoutSensitive);
     } catch (error) {
       console.error("Profile update error:", error);
-      res.status(400).json({ message: "Profile update failed", error: error.message });
+      res.status(400).json({ message: "Profile update failed", error: error instanceof Error ? error.message : "Unknown error" });
     }
   });
 

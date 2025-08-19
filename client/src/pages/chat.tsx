@@ -18,8 +18,10 @@ interface User {
   profileImages: string[];
 }
 
+import { type Screen } from "@/App";
+
 interface ChatPageProps {
-  onNavigate: (screen: string) => void;
+  onNavigate: (screen: Screen) => void;
 }
 
 export default function ChatPage({ onNavigate }: ChatPageProps) {
@@ -43,7 +45,7 @@ export default function ChatPage({ onNavigate }: ChatPageProps) {
     }
   }, [onNavigate]);
 
-  const { data: messages = [] } = useQuery({
+  const { data: messages = [] } = useQuery<Message[]>({
     queryKey: [`/api/matches/${matchId}/messages`],
     enabled: !!matchId,
     refetchInterval: 3000, // Poll for new messages

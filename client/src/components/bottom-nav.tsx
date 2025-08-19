@@ -1,9 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { Heart, MessageCircle, User } from "lucide-react";
 
+import { type Screen } from "@/App";
+
 interface BottomNavProps {
-  currentScreen: string;
-  onNavigate: (screen: string) => void;
+  currentScreen: Screen;
+  onNavigate: (screen: Screen) => void;
 }
 
 export default function BottomNav({ currentScreen, onNavigate }: BottomNavProps) {
@@ -39,7 +41,7 @@ export default function BottomNav({ currentScreen, onNavigate }: BottomNavProps)
             <Button
               key={item.screen}
               variant="ghost"
-              onClick={() => onNavigate(item.screen)}
+              onClick={() => onNavigate(item.screen as Screen)}
               className={`flex flex-col items-center space-y-1 p-2 transition-colors ${
                 isActive ? 'text-primary' : 'text-gray-500 hover:text-primary'
               }`}

@@ -17,22 +17,13 @@ import {
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
-interface User {
-  id: string;
-  fullName: string;
-  age?: number;
-  institution: string;
-  program: string;
-  bio?: string;
-  location?: string;
-  profileImages: string[];
-  interests: string[];
-}
+import { type User } from "@shared/schema";
+import { type Screen } from "@/App";
 
 interface ProfilePageProps {
   currentUser: User | null;
   onUserUpdate: (user: User) => void;
-  onNavigate: (screen: string) => void;
+  onNavigate: (screen: Screen) => void;
 }
 
 export default function ProfilePage({ currentUser, onUserUpdate, onNavigate }: ProfilePageProps) {

@@ -4,6 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useState, useEffect } from "react";
+import { type User } from "@shared/schema";
 
 import AuthPage from "@/pages/auth";
 import RegisterPage from "@/pages/register";
@@ -20,9 +21,9 @@ export type Screen = 'auth' | 'register' | 'verification' | 'discovery' | 'match
 
 function App() {
   const [currentScreen, setCurrentScreen] = useState<Screen>('auth');
-  const [currentUser, setCurrentUser] = useState(null);
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [showMatchPopup, setShowMatchPopup] = useState(false);
-  const [matchedUser, setMatchedUser] = useState(null);
+  const [matchedUser, setMatchedUser] = useState<User | null>(null);
 
   useEffect(() => {
     // Check if user is logged in on app start
@@ -51,46 +52,46 @@ function App() {
             <Route path="/">
               {currentScreen === 'auth' && (
                 <AuthPage 
-                  onNavigate={setCurrentScreen}
-                  onUserLogin={setCurrentUser}
+                  onNavigate={(screen: Screen) => setCurrentScreen(screen)}
+                  onUserLogin={(user: User) => setCurrentUser(user)}
                 />
               )}
               {currentScreen === 'register' && (
-                <RegisterPage onNavigate={setCurrentScreen} />
+                <RegisterPage onNavigate={(screen: Screen) => setCurrentScreen(screen)} />
               )}
               {currentScreen === 'verification' && (
                 <VerificationPage 
-                  onNavigate={setCurrentScreen}
-                  onUserLogin={setCurrentUser}
+                  onNavigate={(screen: Screen) => setCurrentScreen(screen)}
+                  onUserLogin={(user: User) => setCurrentUser(user)}
                 />
               )}
               {currentScreen === 'discovery' && (
                 <DiscoveryPage 
-                  onNavigate={setCurrentScreen}
-                  onMatch={(user) => {
+                  onNavigate={(screen: Screen) => setCurrentScreen(screen)}
+                  onMatch={(user: User) => {
                     setMatchedUser(user);
                     setShowMatchPopup(true);
                   }}
                 />
               )}
               {currentScreen === 'matches' && (
-                <MatchesPage onNavigate={setCurrentScreen} />
+                <MatchesPage onNavigate={(screen: Screen) => setCurrentScreen(screen)} />
               )}
               {currentScreen === 'profile' && (
                 <ProfilePage 
                   currentUser={currentUser}
-                  onUserUpdate={setCurrentUser}
-                  onNavigate={setCurrentScreen}
+                  onUserUpdate={(user: User) => setCurrentUser(user)}
+                  onNavigate={(screen: Screen) => setCurrentScreen(screen)}
                 />
               )}
               {currentScreen === 'chat' && (
-                <ChatPage onNavigate={setCurrentScreen} />
+                <ChatPage onNavigate={(screen: Screen) => setCurrentScreen(screen)} />
               )}
             </Route>
             <Route component={NotFound} />
           </Switch>
 
-          {showMainApp && <BottomNav currentScreen={currentScreen} onNavigate={setCurrentScreen} />}
+          {showMainApp && <BottomNav currentScreen={currentScreen} onNavigate={(screen: Screen) => setCurrentScreen(screen)} />}
           
           {showMatchPopup && (
             <MatchPopup 

@@ -52,21 +52,34 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
+    const verificationCode = Math.floor(100000 + Math.random() * 900000).toString();
+    const verificationExpiry = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes
+    
+    // Ensure arrays are properly formatted
+    const userData = {
+      ...insertUser,
+      verificationCode,
+      verificationExpiry,
+      profileImages: insertUser.profileImages || [],
+      interests: insertUser.interests || [],
+    };
+    
     const [user] = await db
       .insert(users)
-      .values({
-        ...insertUser,
-        verificationCode: Math.floor(100000 + Math.random() * 900000).toString(),
-        verificationExpiry: new Date(Date.now() + 10 * 60 * 1000), // 10 minutes
-      })
+      .values(userData)
       .returning();
     return user;
   }
 
   async updateUser(id: string, updates: UpdateUser): Promise<User | undefined> {
+    const updateData = {
+      ...updates,
+      updatedAt: new Date(),
+    };
+    
     const [user] = await db
       .update(users)
-      .set({ ...updates, updatedAt: new Date() })
+      .set(updateData)
       .where(eq(users.id, id))
       .returning();
     return user;

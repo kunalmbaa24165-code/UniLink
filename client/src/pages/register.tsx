@@ -31,8 +31,10 @@ const registerSchema = z.object({
 
 type RegisterForm = z.infer<typeof registerSchema>;
 
+import { type Screen } from "@/App";
+
 interface RegisterPageProps {
-  onNavigate: (screen: string) => void;
+  onNavigate: (screen: Screen) => void;
 }
 
 export default function RegisterPage({ onNavigate }: RegisterPageProps) {

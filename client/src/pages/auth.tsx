@@ -15,9 +15,12 @@ const loginSchema = z.object({
 
 type LoginForm = z.infer<typeof loginSchema>;
 
+import { type User } from "@shared/schema";
+import { type Screen } from "@/App";
+
 interface AuthPageProps {
-  onNavigate: (screen: string) => void;
-  onUserLogin: (user: any) => void;
+  onNavigate: (screen: Screen) => void;
+  onUserLogin: (user: User) => void;
 }
 
 export default function AuthPage({ onNavigate, onUserLogin }: AuthPageProps) {

@@ -17,12 +17,14 @@ interface Match {
   createdAt: string;
 }
 
+import { type Screen } from "@/App";
+
 interface MatchesPageProps {
-  onNavigate: (screen: string) => void;
+  onNavigate: (screen: Screen) => void;
 }
 
 export default function MatchesPage({ onNavigate }: MatchesPageProps) {
-  const { data: matches = [], isLoading } = useQuery({
+  const { data: matches = [], isLoading } = useQuery<Match[]>({
     queryKey: ['/api/matches'],
     refetchOnWindowFocus: false,
   });

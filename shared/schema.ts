@@ -25,8 +25,8 @@ export const users = pgTable("users", {
   location: text("location"),
   latitude: decimal("latitude", { precision: 10, scale: 8 }),
   longitude: decimal("longitude", { precision: 11, scale: 8 }),
-  profileImages: jsonb("profile_images").$type<string[]>().default([]),
-  interests: jsonb("interests").$type<string[]>().default([]),
+  profileImages: jsonb("profile_images").$type<string[]>().default([]).notNull(),
+  interests: jsonb("interests").$type<string[]>().default([]).notNull(),
   isVerified: boolean("is_verified").default(false),
   verificationCode: varchar("verification_code"),
   verificationExpiry: timestamp("verification_expiry"),
@@ -107,6 +107,8 @@ export const insertUserSchema = createInsertSchema(users).omit({
   createdAt: true,
   updatedAt: true,
   lastActive: true,
+  verificationCode: true,
+  verificationExpiry: true,
 }).extend({
   email: z.string().email().refine((email) => {
     const domain = email.split('@')[1];
@@ -133,9 +135,16 @@ export const insertMessageSchema = createInsertSchema(messages).omit({
   createdAt: true,
 });
 
-export const updateUserSchema = insertUserSchema.partial().omit({
+export const updateUserSchema = createInsertSchema(users).partial().omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+  lastActive: true,
+  verificationCode: true,
+  verificationExpiry: true,
   email: true,
   password: true,
+  isVerified: true,
 });
 
 export type User = typeof users.$inferSelect;
