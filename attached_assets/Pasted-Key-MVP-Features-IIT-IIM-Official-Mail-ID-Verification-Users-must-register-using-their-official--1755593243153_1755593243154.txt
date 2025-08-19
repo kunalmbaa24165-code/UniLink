@@ -1,0 +1,83 @@
+Key MVP Features
+IIT/IIM Official Mail ID Verification
+
+Users must register using their official IIT/IIM email.
+
+Implement email verification (send OTP or verification link).
+
+Restrict sign-ups to specific domains (e.g., @iitd.ac.in, @iimk.ac.in).
+
+Dating Based on Location
+
+Integrate geolocation permissions in the app.
+
+Match users with others nearby or within select campuses.
+
+Aadhaar (Optional) via DigiLocker API
+
+Offer additional identity verification (voluntary).
+
+Integrate with DigiLocker to enable secure Aadhaar verification.
+
+Use government-approved APIs for authentication and verification.
+
+Bumble-like Interface
+
+Swipe-based UI/UX (cards for profiles).
+
+Focus on clean design, profile pictures, and minimal bio info.
+
+Step-By-Step Roadmap
+1. Requirements & Planning
+Tech Stack: Choose between React Native (cross-platform), Flutter, or native iOS/Android.
+
+Backend: Node.js or Python backend; Firebase or AWS for authentication and hosting.
+
+2. User Authentication & Verification
+Official Mail Verification:
+
+Registration form collects email, sets password.
+
+Validate email domain.
+
+Send OTP or verification link.
+
+Set up basic user profile upon verification.
+
+Aadhaar/DigiLocker:
+
+Research DigiLocker API docs.
+
+Implement optional “Connect DigiLocker” button.
+
+Store verification status (not the Aadhaar number itself, for privacy).
+
+3. Location Features
+Ask users for location/GPS permission.
+
+Use libraries such as Google Location Services (Android/iOS).
+
+Store and update user’s lat/lon.
+
+Implement filtering/matching logic by distance or within campus.
+
+4. User Interface (Bumble-like)
+Create card stack interface (“swipe left/right” for interest).
+
+Show key info: photo, name, institution, degree/program.
+
+Use libraries like Swiper.js (React Native) or Tinder Card (Flutter).
+
+5. Matching & Messaging
+If users mutually swipe right, create a “match”.
+
+Use in-app messaging (basic chat setup).
+
+Store chats securely in backend/database.
+
+6. Deployment & Compliance
+Privacy: Be clear about optional Aadhaar, email usage, GDPR/Indian privacy laws.
+
+Security: SSL everywhere, sensitive data encrypted.
+
+Testing: Test with small user group, adjust features.
